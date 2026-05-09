@@ -1,0 +1,16 @@
+{
+  "name": "stackgen-sales-research",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "research": "tsx agent.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "latest"
+  },
+  "devDependencies": {
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0",
+    "@types/node": "^22.0.0"
+  }
+}
