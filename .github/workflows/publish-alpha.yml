@@ -258,6 +258,11 @@ jobs:
         continue-on-error: true
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          COMMIT_SHA: ${{ github.sha }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+          AUTHOR: ${{ github.event.head_commit.author.name }}
+          REF_NAME: ${{ github.ref_name }}
+          REPOSITORY: ${{ github.repository }}
         run: |
           # Check if Discord webhook is configured
           if [ -z "$DISCORD_WEBHOOK" ]; then
@@ -292,10 +297,7 @@ jobs:
           fi
 
           # Get commit info
-          COMMIT_SHA="${{ github.sha }}"
           SHORT_SHA="${COMMIT_SHA:0:7}"
-          COMMIT_MSG="${{ github.event.head_commit.message }}"
-          AUTHOR="${{ github.event.head_commit.author.name }}"
           
           # Escape JSON special characters to prevent injection
           COMMIT_MSG_ESCAPED=$(echo "$COMMIT_MSG" | sed 's/\\/\\\\/g' | sed 's/"/\\"/g' | tr '\n' ' ' | tr '\r' ' ')
@@ -320,17 +322,17 @@ jobs:
             },
             {
               "name": "Commit",
-              "value": "[`'$SHORT_SHA'`](https://github.com/${{ github.repository }}/commit/${{ github.sha }})",
+              "value": "[`'$SHORT_SHA'`](https://github.com/'$REPOSITORY'/commit/'$COMMIT_SHA')",
               "inline": true
             },
             {
               "name": "Branch",
-              "value": "`${{ github.ref_name }}`",
+              "value": "`'$REF_NAME'`",
               "inline": true
             },
             {
               "name": "Repository",
-              "value": "[View on GitHub](https://github.com/${{ github.repository }})",
+              "value": "[View on GitHub](https://github.com/'$REPOSITORY')",
               "inline": true
             },
             {
